@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Photo Gallery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        
+        #image {
+            width: 600px;
+            height: 400px;
+            margin: 20px auto;
+            background-color: #e0e0e0;
+            background-image: url('');
+            background-size: cover;
+            background-position: center;
+            border: 2px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-size: 18px;
+        }
+        
+        .preview {
+            cursor: pointer;
+            margin: 15px;
+            display: inline-block;
+            border: 2px solid transparent;
+            transition: border 0.3s;
+        }
+        
+        .preview:hover {
+            border: 2px solid #0066cc;
+        }
+        
+        .preview img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+        }
+        
+        .gallery {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Interactive Photo Gallery</h1>
+    
+    <!-- العنصر الرئيسي المطلوب -->
+    <div id="image">
+        Hover over an image below to display here.
+    </div>
+    
+    <div class="gallery">
+        <!-- الصور المطلوبة -->
+        <div class="preview">
+            <img src="https://picsum.photos/200/150?random=1" 
+                 alt="Beautiful Nature Landscape"
+                 onmouseover="upDate(this)" 
+                 onmouseout="undo()">
+        </div>
+        
+        <div class="preview">
+            <img src="https://picsum.photos/200/150?random=2" 
+                 alt="Modern City Skyline"
+                 onmouseover="upDate(this)" 
+                 onmouseout="undo()">
+        </div>
+        
+        <div class="preview">
+            <img src="https://picsum.photos/200/150?random=3" 
+                 alt="Serene Beach Sunset"
+                 onmouseover="upDate(this)" 
+                 onmouseout="undo()">
+        </div>
+        
+        <div class="preview">
+            <img src="https://picsum.photos/200/150?random=4" 
+                 alt="Majestic Mountain Range"
+                 onmouseover="upDate(this)" 
+                 onmouseout="undo()">
+        </div>
+    </div>
+
+    <script>
+        // دالة upDate - تطابق كل الخطوات المطلوبة
+        function upDate(previewPic) {
+            // Step 3a: console.log to check event is triggering
+            console.log("Mouseover event triggered!");
+            
+            // Step 3b: console.log for previewPic alt and source
+            console.log("Image source:", previewPic.src);
+            console.log("Image alt text:", previewPic.alt);
+            
+            // Step 3c: Change text of element with id 'image'
+            document.getElementById('image').innerHTML = previewPic.alt;
+            
+            // Step 3e: Change background image of element with id 'image'
+            document.getElementById('image').style.backgroundImage = "url('" + previewPic.src + "')";
+            
+            // Step 3f: Additional check - verify values
+            console.log("Background image URL set to:", previewPic.src);
+        }
+
+        // دالة undo - تطابق كل الخطوات المطلوبة
+        function undo() {
+            // Step 4a: Reset background image to original value
+            document.getElementById('image').style.backgroundImage = "url('')";
+            
+            // Step 4b: Reset text to original text
+            document.getElementById('image').innerHTML = "Hover over an image below to display here.";
+            
+            // Optional: Log for verification
+            console.log("Mouseout event - reset to original state");
+        }
+    </script>
+</body>
+</html>
